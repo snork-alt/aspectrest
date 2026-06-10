@@ -11,10 +11,10 @@ import org.apache.http.impl.client.HttpClientBuilder;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /**
  * Created by admin on 16/2/17.
@@ -26,8 +26,8 @@ public class AspectRestServletTest {
 
     static Server server;
 
-    @BeforeClass
-    public static void setup() throws Exception {
+    @BeforeAll
+    static void setup() throws Exception {
 
 
         server = new Server(PORT);
@@ -72,14 +72,14 @@ public class AspectRestServletTest {
 
     }
 
-    @AfterClass
-    public static void shutdown() throws Exception {
+    @AfterAll
+    static void shutdown() throws Exception {
         server.stop();
     }
 
 
     @Test
-    public void testGet() throws Exception {
+    void testGet() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
         HttpGet request = new HttpGet("http://localhost:" + PORT + "/apis/echo?id=test");
@@ -94,7 +94,7 @@ public class AspectRestServletTest {
     }
 
     @Test
-    public void testGetPath() throws Exception {
+    void testGetPath() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
         HttpGet request = new HttpGet("http://localhost:" + PORT + "/apis/echo/test");
@@ -109,7 +109,7 @@ public class AspectRestServletTest {
     }
 
     @Test
-    public void testGetQs() throws Exception {
+    void testGetQs() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
         HttpGet request = new HttpGet("http://localhost:" + PORT + "/apis/echorawqs?id=test");
@@ -125,7 +125,7 @@ public class AspectRestServletTest {
 
 
     @Test
-    public void testPost() throws Exception {
+    void testPost() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
         HttpPost request = new HttpPost("http://localhost:" + PORT + "/apis/echo");
@@ -144,7 +144,7 @@ public class AspectRestServletTest {
     }
 
     @Test
-    public void testPostRaw() throws Exception {
+    void testPostRaw() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
         HttpPost request = new HttpPost("http://localhost:" + PORT + "/apis/echoraw");
@@ -162,7 +162,7 @@ public class AspectRestServletTest {
 
 
     @Test
-    public void testAuthGet() throws Exception {
+    void testAuthGet() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
 
@@ -188,7 +188,7 @@ public class AspectRestServletTest {
     }
 
     @Test
-    public void testAuthGetFail() throws Exception {
+    void testAuthGetFail() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
 
@@ -202,7 +202,7 @@ public class AspectRestServletTest {
     }
 
     @Test
-    public void testValidate() throws Exception {
+    void testValidate() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
 
@@ -215,8 +215,8 @@ public class AspectRestServletTest {
 
     }
 
-    @Test @Ignore
-    public void testValidateFailure() throws Exception {
+    @Test @Disabled
+    void testValidateFailure() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
 
