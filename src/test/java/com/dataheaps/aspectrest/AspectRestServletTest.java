@@ -11,10 +11,10 @@ import org.apache.http.impl.client.HttpClientBuilder;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /**
  * Created by admin on 16/2/17.
@@ -26,7 +26,7 @@ public class AspectRestServletTest {
 
     static Server server;
 
-    @BeforeClass
+    @BeforeAll
     public static void setup() throws Exception {
 
 
@@ -72,7 +72,7 @@ public class AspectRestServletTest {
 
     }
 
-    @AfterClass
+    @AfterAll
     public static void shutdown() throws Exception {
         server.stop();
     }
@@ -215,7 +215,7 @@ public class AspectRestServletTest {
 
     }
 
-    @Test @Ignore
+    @Test @Disabled
     public void testValidateFailure() throws Exception {
 
         HttpClient client = HttpClientBuilder.create().build();
