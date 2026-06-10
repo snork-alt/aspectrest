@@ -76,3 +76,6 @@ hs_err_pid*
 *.iml
 
 
+
+# graphify knowledge graph (kaydence tooling)
+graphify-out/
